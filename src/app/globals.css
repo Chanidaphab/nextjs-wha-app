@@ -46,7 +46,25 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Realsee Guide Tokens */
+  --color-realsee-bg: #f6f8fb;
+  --color-realsee-on-bg: #172033;
+  --color-realsee-surface: #ffffff;
+  --color-realsee-surface-soft: #eaf2ff;
+  --color-realsee-surface-muted: #e9f8ef;
+  --color-realsee-outline: #dbe4f0;
+  --color-realsee-primary: #2563eb;
+  --color-realsee-primary-strong: #1d4ed8;
+  --color-realsee-primary-soft: #eaf2ff;
+  --color-realsee-success: #16a34a;
+  --color-realsee-success-soft: #e9f8ef;
+  --color-realsee-dark-surface: #0f172a;
+  --color-realsee-dark-panel: #111827;
+  --color-realsee-dark-on-surface: #ffffff;
+  --color-realsee-dark-on-surface-muted: #cbd5e1;
 }
+
 
 :root {
   --background: oklch(1 0 0);
