@@ -48,6 +48,6 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - Path alias `@/*` → `./src/*` (tsconfig paths).
 - React 19.2.7 + Next.js 16.2.7.
 ## ข้อกำหนดหลัก
--แยก TypeScript Type ทุกอย่าง ออกไปไว้ที่โฟล์เดอร์ src/types
--การตั้งชื่อไฟล์ TypeScript (.ts) ให้ตั้งตามตัวอย่างนี้ คือ course-service.ts
--ห้ามใช้คำสั่ง npx prisma db push
+- แยก TypeScript Type ทุกอย่าง ออกไปไว้ที่โฟล์เดอร์ src/types
+- การตั้งชื่อไฟล์ TypeScript (.ts) ให้ตั้งตามตัวอย่างนี้ คือ course-service.ts
+- ห้ามใช้คำสั่ง npx prisma db push
