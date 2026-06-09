@@ -3,7 +3,7 @@
 -- =============================================
 
 -- 1. categories
-INSERT INTO `categories` (`name`) VALUES
+INSERT INTO 'categories' ('name') VALUES
 ('สมาร์ทโฟน'),
 ('แล็ปท็อป'),
 ('หูฟัง'),
