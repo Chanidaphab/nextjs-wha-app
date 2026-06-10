@@ -31,6 +31,7 @@ npm run lint
 
 - ต้องติดตั้ง และปิด Docker Desktop ไว้
 - ให้อธิบายการรันโปรเจกต์ และให้ใช้คำสั่ง `npm run dev`
+- อย่าลืม copy ไฟล์ .env.example เป็น .env ด้วย
 
 ## Output
 
