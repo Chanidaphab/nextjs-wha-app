@@ -5,8 +5,10 @@ import prisma from '@/lib/prisma';
 
 export async function GET(request: Request) {
   try {
+    const requestHeaders = await headers();
+
     const session = await auth.api.getSession({
-      headers: await headers(),
+      headers: requestHeaders,
     });
 
     if (!session || (session.user as any).role !== 'admin') {
