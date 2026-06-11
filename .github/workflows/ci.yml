@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
-          node-version: 'V24.x'
+          node-version: '24.x'
           cache: 'npm'
       - run: node -v
       - run: npm ci
