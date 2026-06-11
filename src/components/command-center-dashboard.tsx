@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { RiBriefcaseLine, RiShieldCheckLine, RiSettings3Line, RiUserLine } from "remixicon";
+import { RiBriefcaseLine, RiShieldCheckLine, RiSettings3Line, RiUserLine } from "@remixicon/react";
 import { cn } from "@/lib/utils";
 
 interface StatusBadgeProps {

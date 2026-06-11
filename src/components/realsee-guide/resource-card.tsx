@@ -1,6 +1,6 @@
 import React from 'react';
 import { ResourceLink } from '@/types/realsee-guide';
-import { RiExternalLinkLine } from 'remixicon';
+import { RiExternalLinkLine } from '@remixicon/react';
 
 export const ResourceCard = ({ resource }: { resource: ResourceLink }) => {
   return (

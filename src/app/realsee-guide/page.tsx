@@ -1,8 +1,8 @@
 import React from 'react';
-import { JourneyCard } from './journey-card';
-import { ResourceCard } from './resource-card';
-import { FAQItemComponent } from './faq-item';
-import { RiBookOpenLine, RiSettings3Line, RiWifiLine, RiCameraLine, RiCloudLine, RiCheckDoubleLine, RiHandHeartLine } from 'remixicon';
+import { JourneyCard } from '@/components/realsee-guide/journey-card';
+import { ResourceCard } from '@/components/realsee-guide/resource-card';
+import { FAQItemComponent } from '@/components/realsee-guide/faq-item';
+import { RiBookOpenLine, RiSettings3Line, RiWifiLine, RiCameraLine, RiCloudLine, RiCheckDoubleLine, RiHandHeartLine } from '@remixicon/react';
 import { JourneyStep, ResourceLink, FAQItem } from '@/types/realsee-guide';
 
 const JOURNEY_STEPS: JourneyStep[] = [

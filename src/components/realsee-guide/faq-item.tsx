@@ -1,10 +1,11 @@
+"use client";
 import React from 'react';
 import { FAQItem } from '@/types/realsee-guide';
-import { RiAddLine, RiSubtractLine } from 'remixicon';
+import { RiAddLine, RiSubtractLine } from '@remixicon/react';
 
 export const FAQItemComponent = ({ item }: { item: FAQItem }) => {
   const [isOpen, setIsOpen] = React.useState(false);
-
+  
   return (
     <div className={`bg-realsee-surface border border-realsee-outline rounded-[20px] overflow-hidden transition-all ${isOpen ? 'ring-1 ring-realsee-primary' : ''}`}>
       <button 

@@ -4,18 +4,18 @@ import React, { useState } from "react";
 import { 
   RiDashboard3Line, 
   RiShieldCheckLine, 
-  RiCsSettings3Line, 
+  RiSettings3Line, 
   RiUser3Line, 
   RiSearchLine, 
   RiMenuLine, 
   RiCloseLine 
-} from "remixicon";
+} from "@remixicon/react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
   { id: "dashboard", label: "Dashboard", icon: RiDashboard3Line },
   { id: "security", label: "Security Analysis", icon: RiShieldCheckLine },
-  { id: "settings", label: "System Config", icon: RiCsSettings3Line },
+  { id: "settings", label: "System Config", icon: RiSettings3Line },
   { id: "profile", label: "Operator Profile", icon: RiUser3Line },
 ];
 

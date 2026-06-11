@@ -2,8 +2,6 @@ import { Resend } from 'resend'
 import { contactSchema } from '@/lib/validations/contact'
 import { NextResponse } from 'next/server'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
-
 export async function POST(req: Request) {
   try {
     const body = await req.json()
@@ -17,6 +15,16 @@ export async function POST(req: Request) {
     }
 
     const { name, email, message } = result.data
+
+    if (!process.env.RESEND_API_KEY) {
+      console.error('RESEND_API_KEY is not defined');
+      return NextResponse.json(
+        { success: false, error: 'ระบบส่งอีเมลไม่พร้อมใช้งาน (Missing API Key)' },
+        { status: 500 }
+      );
+    }
+
+    const resend = new Resend(process.env.RESEND_API_KEY)
 
     await resend.emails.send({
       from: 'Contact Form <onboarding@resend.dev>',

@@ -2,8 +2,9 @@ import { redirect } from 'next/navigation';
 import { headers } from 'next/headers';
 import { auth } from '@/lib/auth';
 import DashboardClient from './dashboard-client';
+import { Suspense } from 'react';
 
-export default async function Page() {
+async function DashboardContent() {
   const session = await auth.api.getSession({
     headers: await headers(),
   });
@@ -13,4 +14,12 @@ export default async function Page() {
   }
 
   return <DashboardClient />;
+}
+
+export default function Page() {
+  return (
+    <Suspense fallback={<div className="flex items-center justify-center min-h-screen">Loading Dashboard...</div>}>
+      <DashboardContent />
+    </Suspense>
+  );
 }
