@@ -3,13 +3,14 @@ import { headers } from 'next/headers';
 import { auth } from '@/lib/auth';
 import DashboardClient from './dashboard-client';
 import { Suspense } from 'react';
+import { AuthUser } from '@/types/auth';
 
 async function DashboardContent() {
   const session = await auth.api.getSession({
     headers: await headers(),
   });
 
-  if (!session || (session.user as any).role !== 'admin') {
+  if (!session || (session.user as AuthUser).role !== 'admin') {
     redirect('/login');
   }
 

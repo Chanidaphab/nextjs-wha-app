@@ -2,22 +2,25 @@ import { NextResponse } from 'next/server';
 import { auth } from '@/lib/auth';
 import { headers } from 'next/headers';
 import prisma from '@/lib/prisma';
+import { AuthUser } from '@/types/auth';
 
 export async function GET(request: Request) {
   try {
-    const requestHeaders = await headers();
-
+    // ใช้ request.headers แทน headers()
     const session = await auth.api.getSession({
-      headers: requestHeaders,
+      headers: request.headers,
     });
 
-    if (!session || (session.user as any).role !== 'admin') {
+    // ตรวจสอบสิทธิ์ผู้ดูแล
+    if (!session || (session.user as AuthUser).role !== 'admin') {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 403 });
     }
 
+    // ดึง query params จาก URL
     const { searchParams } = new URL(request.url);
-    const limit = parseInt(searchParams.get('limit') || '5');
+    const limit = parseInt(searchParams.get('limit') || '5', 10);
 
+    // ดึง orders จากฐานข้อมูล
     const orders = await prisma.orders.findMany({
       orderBy: { date: 'desc' },
       take: limit,
@@ -26,6 +29,7 @@ export async function GET(request: Request) {
       },
     });
 
+    // จัดรูปแบบข้อมูล
     const formattedOrders = orders.map(order => ({
       id: order.id.toString(),
       createdAt: order.date?.toISOString() || new Date().toISOString(),
@@ -34,6 +38,7 @@ export async function GET(request: Request) {
       status: order.status || 'processing',
     }));
 
+    // นับจำนวนทั้งหมด
     const total = await prisma.orders.count();
 
     return NextResponse.json({

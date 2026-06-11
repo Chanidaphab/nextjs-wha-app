@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { RiBriefcaseLine, RiShieldCheckLine, RiSettings3Line, RiUserLine } from "@remixicon/react";
 import { cn } from "@/lib/utils";
 
 interface StatusBadgeProps {
@@ -91,7 +90,7 @@ export default function CommandCenterDashboard() {
                     <td className="px-4 py-3 font-mono text-xs text-evreghen-on-surface-muted">{row.endpoint}</td>
                     <td className="px-4 py-3 text-evreghen-on-surface-muted">{row.category}</td>
                     <td className="px-4 py-3">
-                      <StatusBadge label={row.status} status={row.status as any} />
+                      <StatusBadge label={row.status} status={row.status as StatusBadgeProps['status']} />
                     </td>
                     <td className="px-4 py-3 font-semibold text-evreghen-on-surface-muted">{row.risk}</td>
                   </tr>

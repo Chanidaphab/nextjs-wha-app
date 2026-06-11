@@ -7,7 +7,6 @@ import {
   FiShoppingBag, 
   FiClock, 
   FiUsers, 
-  FiRefreshCw,
   FiAlertCircle 
 } from 'react-icons/fi';
 import { KpiCard } from '@/components/admin/kpi-card';
@@ -75,8 +74,11 @@ export default function DashboardClient() {
   }, [period]);
 
   useEffect(() => {
-    fetchStatsAndOrders();
-    fetchRevenue();
+    const init = async () => {
+      await fetchStatsAndOrders();
+      await fetchRevenue();
+    };
+    init();
 
     const interval = setInterval(fetchStatsAndOrders, 30000);
     return () => clearInterval(interval);

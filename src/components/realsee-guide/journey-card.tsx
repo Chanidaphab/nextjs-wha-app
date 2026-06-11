@@ -1,6 +1,6 @@
 import React from 'react';
 import { JourneyStep } from '@/types/realsee-guide';
-import { RiArrowRightLine } from '@remixicon/react';
+
 
 export const JourneyCard = ({ step }: { step: JourneyStep }) => {
   return (

@@ -45,10 +45,10 @@ export default function RevenueChart({ data, loading }: RevenueChartProps) {
               tickFormatter={(value) => `${value.toLocaleString()} ฿`}
                tick={{ fontSize: 12, fill: 'hsl(var(--muted-foreground))' }}
             />
-            <Tooltip 
-               formatter={(value: any) => [`${(value as number)?.toLocaleString() ?? 0} ฿`, 'รายได้']}
-              labelStyle={{ color: 'hsl(var(--foreground))' }}
-            />
+             <Tooltip 
+                formatter={(value: unknown) => [`${Number(value)?.toLocaleString() ?? 0} ฿`, 'รายได้']}
+               labelStyle={{ color: 'hsl(var(--foreground))' }}
+             />
             <Line 
               type="monotone" 
               dataKey="revenue" 

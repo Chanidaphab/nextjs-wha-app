@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { auth } from '@/lib/auth';
 import { headers } from 'next/headers';
 import prisma from '@/lib/prisma';
+import { AuthUser } from '@/types/auth';
 
 export async function GET() {
   try {
@@ -9,7 +10,7 @@ export async function GET() {
       headers: await headers(),
     });
 
-    if (!session || (session.user as any).role !== 'admin') {
+    if (!session || (session.user as AuthUser).role !== 'admin') {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 403 });
     }
 

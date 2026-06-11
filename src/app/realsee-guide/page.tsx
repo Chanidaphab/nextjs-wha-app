@@ -79,9 +79,9 @@ export default function RealseeGuidePage() {
              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-realsee-primary to-transparent animate-pulse" />
           </div>
           
-          {JOURNEY_STEPS.map((step, idx) => (
-            <JourneyCard key={step.id} step={step} />
-          ))}
+           {JOURNEY_STEPS.map((step) => (
+             <JourneyCard key={step.id} step={step} />
+           ))}
           {/* The grid layout handles the 4+3 split automatically by allowing the last 3 to flow to the next row */}
         </div>
       </section>
